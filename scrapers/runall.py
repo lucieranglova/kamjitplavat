@@ -11,6 +11,11 @@ from pathlib import Path
 SCRAPERS = [
     "podoli.py",
     "sutka.py",
+    "ymca.py",
+    "slavia.py",
+    "jedenactka.py",
+    "strahov.py",
+    "axa.py",
 ]
 
 def main():
