@@ -889,7 +889,7 @@
       {
         "name": "Krytý 25m",
         "length": 25,
-        "lanes": 5,
+        "lanes": 6,
         "type": "indoor"
       },
       {
@@ -991,7 +991,7 @@
       "venkovní bazén (léto)",
       "dětský výukový bazén"
     ],
-    "scraper_id": null,
+    "scraper_id": "slavia",
     "order": 8,
     "verified": "2026-10-29"
   },

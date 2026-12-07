@@ -14,6 +14,8 @@ CSV struktura (z debug logu):
   
   Dráhy 6,7,8 nemají žádné hodnoty → volné celý den.
 """
+from __future__ import annotations
+
 import csv, io, json, re, sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
