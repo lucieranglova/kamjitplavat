@@ -643,7 +643,7 @@
       "masáže",
       "centrum Prahy"
     ],
-    "scraper_id": null,
+    "scraper_id": "axa",
     "order": 5,
     "verified": "2026-10-29"
   },
@@ -1238,7 +1238,7 @@
     "opening_hours": {
       "weekday": "rozdělené bloky, mění se každý týden",
       "weekend": "So dopoledne, Ne zavřeno",
-      "note": "Rozvrh se mění každý týden, aktuální je na webu (zde 26. 10.–1. 11. 2026)"
+      "note": "Rozvrh pro veřejnost se mění každý týden – hodiny se načítají z aktuálního rozpisu na webu"
     },
     "open_hours": {
       "po": [
@@ -1328,7 +1328,7 @@
       "Strahovský stadion",
       "bezbariérový přístup"
     ],
-    "scraper_id": null,
+    "scraper_id": "strahov",
     "order": 11,
     "verified": "2026-10-29"
   },

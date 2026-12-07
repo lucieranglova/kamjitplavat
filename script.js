@@ -107,6 +107,7 @@ async function loadData() {
     allPools = await poolsRes.json();
     const lanes = await lanesRes.json();
     lanesData = lanes.pools || {};
+    applyScrapedHours();
     petynkaLive = petynkaRes ? await petynkaRes.json().catch(() => ({})) : {};
 
     if (lanes.updated_at) {
@@ -121,6 +122,15 @@ async function loadData() {
     console.warn('Chyba při načítání dat:', e);
     document.getElementById('pool-grid').innerHTML =
       '<p class="no-results">Nepodařilo se načíst data. Zkus obnovit stránku.</p>';
+  }
+}
+
+// Bazény, kde se veřejné hodiny mění podle rozpisu (Strahov, AXA), mají
+// v lanes.json public_hours ze scraperu – ty mají přednost před pools.json.
+function applyScrapedHours() {
+  for (const pool of allPools) {
+    const sub = Object.values(lanesData[pool.id] || {}).find(s => s.public_hours);
+    if (sub) pool.open_hours = { ...(pool.open_hours || {}), ...sub.public_hours };
   }
 }
 
