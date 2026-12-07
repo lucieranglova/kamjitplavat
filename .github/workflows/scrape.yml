@@ -60,7 +60,14 @@ jobs:
             git add "$DATA"
           fi
           git diff --cached --quiet || git commit -m "chore: petynka live data $(date +'%Y-%m-%d %H:%M') UTC"
-          git push
+          # Oba joby v nočním běhu pushují souběžně do stejné větve → rebase + retry
+          for i in 1 2 3; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push; then exit 0; fi
+            echo "Push selhal (pokus $i), zkouším znovu…"
+            sleep $((i * 5))
+          done
+          echo "::error::Push se nepodařil ani po 3 pokusech"
+          exit 1
 
   # ──────────────────────────────────────────────────────────────────────────
   # JOB 2 — Nightly: scrapery drah (jen noční běh nebo ruční spuštění)
@@ -108,7 +115,14 @@ jobs:
             git add "$LANES"
           fi
           git diff --cached --quiet || git commit -m "chore: update lanes data $(date +'%Y-%m-%d')"
-          git push
+          # Oba joby v nočním běhu pushují souběžně do stejné větve → rebase + retry
+          for i in 1 2 3; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push; then exit 0; fi
+            echo "Push selhal (pokus $i), zkouším znovu…"
+            sleep $((i * 5))
+          done
+          echo "::error::Push se nepodařil ani po 3 pokusech"
+          exit 1
 
   # ──────────────────────────────────────────────────────────────────────────
   # JOB 3 — Deploy (vždy, po obou scraperech)
