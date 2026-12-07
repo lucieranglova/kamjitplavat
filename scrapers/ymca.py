@@ -1,232 +1,202 @@
 """
 scrapers/ymca.py
-YMCA zveřejňuje rozvrh jako Google Calendar.
-Stahujeme iCal feed a parsujeme události pro aktuální týden.
+YMCA zveřejňuje rozvrh bazénu jako veřejný Google Calendar (iCal feed).
 
-iCal URL: https://calendar.google.com/calendar/ical/
-  k8pk9qrn84290s101ss3mn7eqk%40group.calendar.google.com/public/basic.ics
+Pravidelný rozvrh je v kalendáři uložený jako opakované události (RRULE)
+s výjimkami (EXDATE, RECURRENCE-ID), proto je rozbalujeme knihovnou
+recurring-ical-events, která to i časová pásma řeší správně.
 
-Každá událost = rezervace (bazén zavřený pro veřejnost nebo klub).
-Volné časy = mezery mezi událostmi v rámci otevírací doby.
+Klasifikace událostí:
+  - „uzavřen“, „odstávka“, „closed“      → bazén zavřený (celodenní = celý den)
+  - „Veřejnost“ / „Public swimming“      → volno, „N dráhy“ = jen N drah volných
+  - „ZRUŠENO“, „NENÍ“, STATUS:CANCELLED → ignorováno
+  - ostatní (aquaerobik, floatfit, …)    → celý bazén obsazený (kurzy / klub)
+Mezi událostmi je bazén pro veřejnost zavřený (žádný blok).
 
-YMCA má jen 3 dráhy, otevírací doba:
-  Po-Čt: 6:30-22:00, Pá: 6:30-21:00, So: 9:00-17:00, Ne: 13:00-21:00
+Bereme 7 dní dopředu od dneška (po 20:00 od zítřka – noční běh je ve 22:00),
+takže každý klíč dne (po…ne) odpovídá nejbližšímu nadcházejícímu dni.
 """
+from __future__ import annotations
+
 import json, re, sys
-from datetime import datetime, date, timedelta, timezone, time
+from datetime import datetime, date, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 try:
     import requests
-except ImportError:
+    import icalendar
+    import recurring_ical_events
+except ImportError as e:
+    print(f"[YMCA] Chybí knihovna: {e}", file=sys.stderr)
     sys.exit(1)
 
-PRAGUE_TZ = timezone(timedelta(hours=2))
+PRAGUE_TZ = ZoneInfo("Europe/Prague")
 ICAL_URL = (
     "https://calendar.google.com/calendar/ical/"
     "k8pk9qrn84290s101ss3mn7eqk%40group.calendar.google.com/public/basic.ics"
 )
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 Chrome/124.0.0.0"
-}
+HEADERS = {"User-Agent": "Mozilla/5.0 Chrome/124.0.0.0"}
 
 TOTAL_LANES = 3
-DAY_KEYS = ["po","ut","st","ct","pa","so","ne"]
+SLOT_MIN = 5
+SLOTS_PER_DAY = 24 * 60 // SLOT_MIN
+DAY_KEYS = ["po", "ut", "st", "ct", "pa", "so", "ne"]
 
-# Opening hours per day (from pools.json)
-OPEN_HOURS = {
-    "po": (time(6,30),  time(22,0)),
-    "ut": (time(6,30),  time(22,0)),
-    "st": (time(6,30),  time(22,0)),
-    "ct": (time(6,30),  time(22,0)),
-    "pa": (time(6,30),  time(21,0)),
-    "so": (time(9,0),   time(17,0)),
-    "ne": (time(13,0),  time(21,0)),
-}
+CLOSED_RE    = re.compile(r"uzav|odstáv|closed", re.I)
+CANCELLED_RE = re.compile(r"zrušen|\bnení\b|cancel", re.I)
+PUBLIC_RE    = re.compile(r"veřejnost|verejnost|public", re.I)
+LANES_RE     = re.compile(r"(\d+)\s*(?:dráh|drah|lane)", re.I)
+COURSE_RE    = re.compile(r"aqua|aqa|float|kurz|lekc|cvič|škol", re.I)
 
-def fetch_ical() -> str | None:
-    try:
-        r = requests.get(ICAL_URL, headers=HEADERS, timeout=15)
-        r.raise_for_status()
-        print(f"  iCal len={len(r.text)}")
-        return r.text
-    except Exception as e:
-        print(f"  fetch error: {e}", file=sys.stderr)
+
+def fetch_ical() -> bytes:
+    r = requests.get(ICAL_URL, headers=HEADERS, timeout=30)
+    r.raise_for_status()
+    print(f"  iCal: {len(r.content)} B")
+    return r.content
+
+
+def window_start(now: datetime) -> date:
+    return now.date() + timedelta(days=1 if now.hour >= 20 else 0)
+
+
+def classify(summary: str) -> dict | None:
+    """Vrátí stav slotu pro událost, nebo None pro zrušenou událost."""
+    if CLOSED_RE.search(summary):
+        return {"kind": "closed"}
+    if CANCELLED_RE.search(summary):
         return None
-
-
-def parse_ical_datetime(s: str) -> datetime | None:
-    """Parse iCal datetime string to datetime with Prague timezone."""
-    s = s.strip()
-    try:
-        if "T" in s:
-            if s.endswith("Z"):
-                dt = datetime.strptime(s, "%Y%m%dT%H%M%SZ")
-                dt = dt.replace(tzinfo=timezone.utc).astimezone(PRAGUE_TZ)
-            else:
-                dt = datetime.strptime(s.rstrip("Z"), "%Y%m%dT%H%M%S")
-                dt = dt.replace(tzinfo=PRAGUE_TZ)
-        else:
-            dt = datetime.strptime(s, "%Y%m%d")
-            dt = dt.replace(tzinfo=PRAGUE_TZ)
-        return dt
-    except Exception:
-        return None
-
-
-def parse_ical(text: str) -> list[dict]:
-    """Parse iCal text → list of {summary, start, end} dicts."""
-    events = []
-    current = {}
-    for line in text.splitlines():
-        # Handle line folding (continuation lines start with space/tab)
-        if line.startswith((" ", "\t")) and current:
-            last_key = list(current.keys())[-1]
-            current[last_key] += line[1:]
-            continue
-        if line.startswith("BEGIN:VEVENT"):
-            current = {}
-        elif line.startswith("END:VEVENT"):
-            if "DTSTART" in current and "DTEND" in current:
-                start = parse_ical_datetime(current["DTSTART"].split(":")[-1])
-                end   = parse_ical_datetime(current["DTEND"].split(":")[-1])
-                if start and end:
-                    events.append({
-                        "summary": current.get("SUMMARY","").split(":")[-1].strip(),
-                        "start": start,
-                        "end": end,
-                    })
-            current = {}
-        elif ":" in line and current is not None:
-            key, _, val = line.partition(":")
-            # Strip params like DTSTART;TZID=...
-            key = key.split(";")[0]
-            current[key] = val
-
-    print(f"  Parsed {len(events)} events total")
-    return events
-
-
-def classify_event(summary: str) -> dict:
-    """
-    Classify event by summary name.
-    Returns dict with type and lane counts.
-    
-    Known types:
-    - "Veřejnost/ Public swimming" → all 3 lanes free (volno)
-    - "1 dráha Veřejnost" → 1 free lane, 2 reserved
-    - "2 dráhy Veřejnost" → 2 free lanes, 1 reserved
-    - "Aquaerobik", "FLOAT", "Floatfit", others → all 3 reserved (klub)
-    """
-    s = summary.lower()
-    
-    # Check for "X drah(y) veřejnost" pattern
-    m = re.search(r"(\d+)\s*dráh", s)
-    if m:
-        free_count = int(m.group(1))
-        reserved_count = TOTAL_LANES - free_count
-        return {
-            "type": "volno" if reserved_count == 0 else "smisene",
-            "free_lanes": list(range(1, free_count + 1)),
-            "reserved_lanes": list(range(free_count + 1, TOTAL_LANES + 1)),
-        }
-    
-    # Full public swimming
-    if "veřejnost" in s or "public swimming" in s or "verejnost" in s:
-        return {
-            "type": "volno",
-            "free_lanes": list(range(1, TOTAL_LANES + 1)),
-            "reserved_lanes": [],
-        }
-    
-    # Everything else = reservation
+    if PUBLIC_RE.search(summary):
+        m = LANES_RE.search(summary)
+        free = min(int(m.group(1)), TOTAL_LANES) if m else TOTAL_LANES
+        return {"kind": "public", "free": free}
+    label = re.split(r"\s+-\s*|\s+–\s*", summary)[0].strip() or summary
     return {
-        "type": "klub",
-        "free_lanes": [],
-        "reserved_lanes": list(range(1, TOTAL_LANES + 1)),
+        "kind": "busy",
+        "type": "kurzy" if COURSE_RE.search(summary) else "klub",
+        "note": label,
     }
 
 
-def events_to_schedule(events: list[dict]) -> dict:
-    """
-    Convert events to schedule format for current week.
-    Events are already classified — volno events show open lanes,
-    klub events show reserved lanes.
-    Gaps between events = closed (no block shown).
-    """
-    today = datetime.now(PRAGUE_TZ).date()
-    monday = today - timedelta(days=today.weekday())
+# Priorita, když se události překrývají: zavřeno > obsazeno > veřejnost
+PRIORITY = {"closed": 3, "busy": 2, "public": 1}
 
-    schedule: dict[str, list[dict]] = {}
 
-    for day_offset, day_key in enumerate(DAY_KEYS):
-        day_date = monday + timedelta(days=day_offset)
-        open_t, close_t = OPEN_HOURS.get(day_key, (time(6, 0), time(22, 0)))
-        open_dt  = datetime.combine(day_date, open_t,  tzinfo=PRAGUE_TZ)
-        close_dt = datetime.combine(day_date, close_t, tzinfo=PRAGUE_TZ)
+def build_schedule(cal, start: date) -> dict:
+    end = start + timedelta(days=7)
+    occurrences = recurring_ical_events.of(cal).between(start, end)
 
-        # Get events for this day, sorted by start
-        day_events = []
-        for e in events:
-            if e["start"].date() != day_date:
-                continue
-            ev_start = max(e["start"], open_dt)
-            ev_end   = min(e["end"],   close_dt)
-            if ev_start < ev_end:
-                classification = classify_event(e["summary"])
-                day_events.append({
-                    "start": ev_start,
-                    "end":   ev_end,
-                    "summary": e["summary"],
-                    **classification,
-                })
-        day_events.sort(key=lambda x: x["start"])
+    # day_key -> pole slotů (stav nebo None)
+    days = {}
+    day_dates = {}
+    for i in range(7):
+        d = start + timedelta(days=i)
+        key = DAY_KEYS[d.weekday()]
+        days[key] = [None] * SLOTS_PER_DAY
+        day_dates[key] = d
 
-        if not day_events:
+    def put(key, a, b, state):
+        slots = days[key]
+        for s in range(max(a, 0), min(b, SLOTS_PER_DAY)):
+            if slots[s] is None or PRIORITY[state["kind"]] >= PRIORITY[slots[s]["kind"]]:
+                slots[s] = state
+
+    for ev in occurrences:
+        if str(ev.get("STATUS", "")).upper() == "CANCELLED":
+            continue
+        summary = str(ev.get("SUMMARY", "")).strip()
+        state = classify(summary)
+        if state is None:
             continue
 
-        blocks = []
-        for ev in day_events:
-            blocks.append({
-                "from": ev["start"].strftime("%H:%M"),
-                "to":   ev["end"].strftime("%H:%M"),
-                "type": ev["type"],
-                "free_lanes": ev["free_lanes"],
-                "reserved_lanes": ev["reserved_lanes"],
-                "note": ev["summary"] if ev["type"] == "klub" else "",
-            })
+        dtstart = ev["DTSTART"].dt
+        dtend = ev["DTEND"].dt if "DTEND" in ev else None
 
-        schedule[day_key] = blocks
-        res = sum(1 for b in blocks if b["type"] == "klub")
-        volno = sum(1 for b in blocks if b["type"] == "volno")
-        print(f"  {day_key}: {len(blocks)} bloků ({res} rez., {volno} volno)")
+        if not isinstance(dtstart, datetime):  # celodenní událost
+            if state["kind"] != "closed":
+                continue
+            last = dtend - timedelta(days=1) if dtend else dtstart
+            d = dtstart
+            while d <= last:
+                key = DAY_KEYS[d.weekday()]
+                if day_dates.get(key) == d:
+                    put(key, 0, SLOTS_PER_DAY, state)
+                d += timedelta(days=1)
+            continue
 
-    return schedule
+        s_dt = dtstart.astimezone(PRAGUE_TZ)
+        e_dt = (dtend or dtstart).astimezone(PRAGUE_TZ)
+        d = s_dt.date()
+        while d <= e_dt.date():
+            key = DAY_KEYS[d.weekday()]
+            if day_dates.get(key) == d:
+                a = (s_dt.hour * 60 + s_dt.minute) // SLOT_MIN if d == s_dt.date() else 0
+                b = -(-(e_dt.hour * 60 + e_dt.minute) // SLOT_MIN) if d == e_dt.date() else SLOTS_PER_DAY
+                put(key, a, b, state)
+            d += timedelta(days=1)
+
+    return {key: slots_to_blocks(slots) for key, slots in days.items()}
+
+
+def fmt(slot: int) -> str:
+    m = slot * SLOT_MIN
+    return f"{m // 60:02d}:{m % 60:02d}"
+
+
+def state_block(state: dict) -> dict:
+    if state["kind"] == "public":
+        n = state["free"]
+        return {
+            "type": "volno" if n == TOTAL_LANES else "klub",
+            "free_lanes": list(range(1, n + 1)),
+            "reserved_lanes": list(range(n + 1, TOTAL_LANES + 1)),
+            "note": "" if n == TOTAL_LANES else "Část drah rezervována",
+        }
+    return {
+        "type": state["type"],
+        "free_lanes": [],
+        "reserved_lanes": list(range(1, TOTAL_LANES + 1)),
+        "note": state["note"],
+    }
+
+
+def slots_to_blocks(slots: list) -> list:
+    blocks = []
+    i = 0
+    while i < len(slots):
+        st = slots[i]
+        j = i + 1
+        while j < len(slots) and slots[j] == st:
+            j += 1
+        if st is not None and st["kind"] != "closed":
+            blocks.append({"from": fmt(i), "to": fmt(j) if j < SLOTS_PER_DAY else "24:00",
+                           **state_block(st)})
+        i = j
+    return blocks
 
 
 def main():
     lanes_path = Path(__file__).parent.parent / "data" / "lanes.json"
     existing = json.loads(lanes_path.read_text("utf-8")) if lanes_path.exists() \
-               else {"updated_at": "", "pools": {}}
+        else {"updated_at": "", "pools": {}}
     existing.setdefault("pools", {})
 
     print("[YMCA] Fetching iCal…")
-    ical = fetch_ical()
-    if not ical:
-        print("[YMCA] No data", file=sys.stderr)
-        return
+    cal = icalendar.Calendar.from_ical(fetch_ical())
 
-    events = parse_ical(ical)
-    # Debug: show all unique summaries
-    summaries = sorted(set(e["summary"] for e in events))
-    print(f"  Unique summaries ({len(summaries)}):")
-    for s in summaries:
-        print(f"    '{s}'")
-    schedule = events_to_schedule(events)
+    now = datetime.now(PRAGUE_TZ)
+    start = window_start(now)
+    schedule = build_schedule(cal, start)
 
-    if not schedule:
-        print("[YMCA] No schedule", file=sys.stderr)
-        return
+    for key in DAY_KEYS:
+        blocks = schedule.get(key, [])
+        volno = sum(1 for b in blocks if b["free_lanes"])
+        print(f"  {key}: {len(blocks)} bloků ({volno} s volnými drahami)")
+
+    if not any(schedule.values()):
+        print("[YMCA] Prázdný rozvrh – data nezapisuji", file=sys.stderr)
+        sys.exit(1)
 
     existing["pools"]["ymca"] = {
         "25m": {
@@ -235,9 +205,9 @@ def main():
             "schedule": schedule,
         }
     }
-    existing["updated_at"] = datetime.now(PRAGUE_TZ).isoformat()
+    existing["updated_at"] = now.isoformat()
     lanes_path.write_text(json.dumps(existing, ensure_ascii=False, indent=2), "utf-8")
-    print("[YMCA] Done.")
+    print(f"[YMCA] Done ({start} – {start + timedelta(days=6)}).")
 
 
 if __name__ == "__main__":

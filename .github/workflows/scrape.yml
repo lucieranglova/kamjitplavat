@@ -92,7 +92,7 @@ jobs:
           python-version: '3.12'
 
       - name: Install dependencies
-        run: pip install requests beautifulsoup4
+        run: pip install requests beautifulsoup4 icalendar recurring-ical-events
 
       - name: Run scrapers
         run: |

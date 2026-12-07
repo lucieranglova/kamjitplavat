@@ -11,6 +11,7 @@ from pathlib import Path
 SCRAPERS = [
     "podoli.py",
     "sutka.py",
+    "ymca.py",
 ]
 
 def main():
