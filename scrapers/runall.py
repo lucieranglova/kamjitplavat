@@ -13,6 +13,7 @@ SCRAPERS = [
     "sutka.py",
     "ymca.py",
     "slavia.py",
+    "jedenactka.py",
 ]
 
 def main():
