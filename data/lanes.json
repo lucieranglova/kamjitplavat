@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T22:10:40.507760+01:00",
+  "updated_at": "2026-12-11T22:10:18.116562+01:00",
   "pools": {
     "podoli": {
       "indoor_50m": {
@@ -599,238 +599,6 @@
         "name": "50m bazén",
         "total_lanes": 8,
         "schedule": {
-          "ct": [
-            {
-              "from": "06:00",
-              "to": "06:15",
-              "type": "volno",
-              "free_lanes": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6,
-                7,
-                8
-              ],
-              "reserved_lanes": [],
-              "note": ""
-            },
-            {
-              "from": "06:15",
-              "to": "07:45",
-              "type": "klub",
-              "free_lanes": [
-                4,
-                5,
-                6,
-                7,
-                8
-              ],
-              "reserved_lanes": [
-                1,
-                2,
-                3
-              ],
-              "note": "Rezervováno klubem"
-            },
-            {
-              "from": "07:45",
-              "to": "08:00",
-              "type": "volno",
-              "free_lanes": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6,
-                7,
-                8
-              ],
-              "reserved_lanes": [],
-              "note": ""
-            },
-            {
-              "from": "08:00",
-              "to": "09:00",
-              "type": "klub",
-              "free_lanes": [
-                3,
-                4,
-                5,
-                6,
-                7,
-                8
-              ],
-              "reserved_lanes": [
-                1,
-                2
-              ],
-              "note": "Rezervováno klubem"
-            },
-            {
-              "from": "09:00",
-              "to": "09:30",
-              "type": "klub",
-              "free_lanes": [
-                3,
-                5,
-                6,
-                7,
-                8
-              ],
-              "reserved_lanes": [
-                1,
-                2,
-                4
-              ],
-              "note": "Rezervováno klubem"
-            },
-            {
-              "from": "09:30",
-              "to": "10:00",
-              "type": "klub",
-              "free_lanes": [
-                5,
-                6,
-                7,
-                8
-              ],
-              "reserved_lanes": [
-                1,
-                2,
-                3,
-                4
-              ],
-              "note": "Rezervováno klubem"
-            },
-            {
-              "from": "10:00",
-              "to": "12:15",
-              "type": "klub",
-              "free_lanes": [
-                4,
-                5,
-                6,
-                7,
-                8
-              ],
-              "reserved_lanes": [
-                1,
-                2,
-                3
-              ],
-              "note": "Rezervováno klubem"
-            },
-            {
-              "from": "12:15",
-              "to": "13:00",
-              "type": "volno",
-              "free_lanes": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6,
-                7,
-                8
-              ],
-              "reserved_lanes": [],
-              "note": ""
-            },
-            {
-              "from": "13:00",
-              "to": "14:00",
-              "type": "klub",
-              "free_lanes": [
-                1,
-                3,
-                4,
-                5,
-                6,
-                7,
-                8
-              ],
-              "reserved_lanes": [
-                2
-              ],
-              "note": "Rezervováno klubem"
-            },
-            {
-              "from": "14:00",
-              "to": "16:30",
-              "type": "klub",
-              "free_lanes": [
-                3,
-                4,
-                5,
-                6,
-                7,
-                8
-              ],
-              "reserved_lanes": [
-                1,
-                2
-              ],
-              "note": "Rezervováno klubem"
-            },
-            {
-              "from": "16:30",
-              "to": "17:00",
-              "type": "klub",
-              "free_lanes": [
-                3,
-                5,
-                6,
-                7,
-                8
-              ],
-              "reserved_lanes": [
-                1,
-                2,
-                4
-              ],
-              "note": "Rezervováno klubem"
-            },
-            {
-              "from": "17:00",
-              "to": "21:00",
-              "type": "klub",
-              "free_lanes": [
-                4,
-                5,
-                6,
-                7,
-                8
-              ],
-              "reserved_lanes": [
-                1,
-                2,
-                3
-              ],
-              "note": "Rezervováno klubem"
-            },
-            {
-              "from": "21:00",
-              "to": "22:00",
-              "type": "volno",
-              "free_lanes": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6,
-                7,
-                8
-              ],
-              "reserved_lanes": [],
-              "note": ""
-            }
-          ],
           "pa": [
             {
               "from": "06:00",
@@ -886,7 +654,25 @@
             },
             {
               "from": "08:00",
-              "to": "09:45",
+              "to": "08:45",
+              "type": "klub",
+              "free_lanes": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "reserved_lanes": [
+                1,
+                2
+              ],
+              "note": "Rezervováno klubem"
+            },
+            {
+              "from": "08:45",
+              "to": "09:00",
               "type": "klub",
               "free_lanes": [
                 4,
@@ -903,7 +689,43 @@
               "note": "Rezervováno klubem"
             },
             {
+              "from": "09:00",
+              "to": "09:45",
+              "type": "klub",
+              "free_lanes": [
+                5,
+                6,
+                7,
+                8
+              ],
+              "reserved_lanes": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "note": "Rezervováno klubem"
+            },
+            {
               "from": "09:45",
+              "to": "10:00",
+              "type": "klub",
+              "free_lanes": [
+                3,
+                5,
+                6,
+                7,
+                8
+              ],
+              "reserved_lanes": [
+                1,
+                2,
+                4
+              ],
+              "note": "Rezervováno klubem"
+            },
+            {
+              "from": "10:00",
               "to": "10:30",
               "type": "klub",
               "free_lanes": [
@@ -1885,6 +1707,238 @@
               "reserved_lanes": [],
               "note": ""
             }
+          ],
+          "ct": [
+            {
+              "from": "06:00",
+              "to": "06:15",
+              "type": "volno",
+              "free_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "reserved_lanes": [],
+              "note": ""
+            },
+            {
+              "from": "06:15",
+              "to": "07:45",
+              "type": "klub",
+              "free_lanes": [
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "reserved_lanes": [
+                1,
+                2,
+                3
+              ],
+              "note": "Rezervováno klubem"
+            },
+            {
+              "from": "07:45",
+              "to": "08:00",
+              "type": "volno",
+              "free_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "reserved_lanes": [],
+              "note": ""
+            },
+            {
+              "from": "08:00",
+              "to": "09:00",
+              "type": "klub",
+              "free_lanes": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "reserved_lanes": [
+                1,
+                2
+              ],
+              "note": "Rezervováno klubem"
+            },
+            {
+              "from": "09:00",
+              "to": "09:30",
+              "type": "klub",
+              "free_lanes": [
+                3,
+                5,
+                6,
+                7,
+                8
+              ],
+              "reserved_lanes": [
+                1,
+                2,
+                4
+              ],
+              "note": "Rezervováno klubem"
+            },
+            {
+              "from": "09:30",
+              "to": "10:00",
+              "type": "klub",
+              "free_lanes": [
+                5,
+                6,
+                7,
+                8
+              ],
+              "reserved_lanes": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "note": "Rezervováno klubem"
+            },
+            {
+              "from": "10:00",
+              "to": "12:15",
+              "type": "klub",
+              "free_lanes": [
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "reserved_lanes": [
+                1,
+                2,
+                3
+              ],
+              "note": "Rezervováno klubem"
+            },
+            {
+              "from": "12:15",
+              "to": "13:00",
+              "type": "volno",
+              "free_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "reserved_lanes": [],
+              "note": ""
+            },
+            {
+              "from": "13:00",
+              "to": "14:00",
+              "type": "klub",
+              "free_lanes": [
+                1,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "reserved_lanes": [
+                2
+              ],
+              "note": "Rezervováno klubem"
+            },
+            {
+              "from": "14:00",
+              "to": "16:30",
+              "type": "klub",
+              "free_lanes": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "reserved_lanes": [
+                1,
+                2
+              ],
+              "note": "Rezervováno klubem"
+            },
+            {
+              "from": "16:30",
+              "to": "17:00",
+              "type": "klub",
+              "free_lanes": [
+                3,
+                5,
+                6,
+                7,
+                8
+              ],
+              "reserved_lanes": [
+                1,
+                2,
+                4
+              ],
+              "note": "Rezervováno klubem"
+            },
+            {
+              "from": "17:00",
+              "to": "21:00",
+              "type": "klub",
+              "free_lanes": [
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "reserved_lanes": [
+                1,
+                2,
+                3
+              ],
+              "note": "Rezervováno klubem"
+            },
+            {
+              "from": "21:00",
+              "to": "22:00",
+              "type": "volno",
+              "free_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "reserved_lanes": [],
+              "note": ""
+            }
           ]
         }
       }
@@ -1894,57 +1948,6 @@
         "name": "Podzemní 25m",
         "total_lanes": 3,
         "schedule": {
-          "pa": [
-            {
-              "from": "06:30",
-              "to": "08:00",
-              "type": "volno",
-              "free_lanes": [
-                1,
-                2,
-                3
-              ],
-              "reserved_lanes": [],
-              "note": ""
-            },
-            {
-              "from": "09:00",
-              "to": "09:30",
-              "type": "klub",
-              "free_lanes": [
-                1,
-                2
-              ],
-              "reserved_lanes": [
-                3
-              ],
-              "note": "Část drah rezervována"
-            },
-            {
-              "from": "09:30",
-              "to": "14:45",
-              "type": "volno",
-              "free_lanes": [
-                1,
-                2,
-                3
-              ],
-              "reserved_lanes": [],
-              "note": ""
-            },
-            {
-              "from": "17:00",
-              "to": "18:00",
-              "type": "kurzy",
-              "free_lanes": [],
-              "reserved_lanes": [
-                1,
-                2,
-                3
-              ],
-              "note": "Aquaerobik"
-            }
-          ],
           "so": [
             {
               "from": "09:00",
@@ -2122,18 +2125,6 @@
           ],
           "ut": [
             {
-              "from": "10:45",
-              "to": "12:00",
-              "type": "volno",
-              "free_lanes": [
-                1,
-                2,
-                3
-              ],
-              "reserved_lanes": [],
-              "note": ""
-            },
-            {
               "from": "12:00",
               "to": "13:00",
               "type": "kurzy",
@@ -2260,30 +2251,6 @@
           "ct": [
             {
               "from": "10:30",
-              "to": "13:00",
-              "type": "volno",
-              "free_lanes": [
-                1,
-                2,
-                3
-              ],
-              "reserved_lanes": [],
-              "note": ""
-            },
-            {
-              "from": "13:00",
-              "to": "14:00",
-              "type": "kurzy",
-              "free_lanes": [],
-              "reserved_lanes": [
-                1,
-                2,
-                3
-              ],
-              "note": "Aquaerobik"
-            },
-            {
-              "from": "14:00",
               "to": "16:00",
               "type": "volno",
               "free_lanes": [
@@ -2318,6 +2285,57 @@
               ],
               "note": "Floatfit"
             }
+          ],
+          "pa": [
+            {
+              "from": "06:30",
+              "to": "08:00",
+              "type": "volno",
+              "free_lanes": [
+                1,
+                2,
+                3
+              ],
+              "reserved_lanes": [],
+              "note": ""
+            },
+            {
+              "from": "09:00",
+              "to": "09:30",
+              "type": "klub",
+              "free_lanes": [
+                1,
+                2
+              ],
+              "reserved_lanes": [
+                3
+              ],
+              "note": "Část drah rezervována"
+            },
+            {
+              "from": "09:30",
+              "to": "14:45",
+              "type": "volno",
+              "free_lanes": [
+                1,
+                2,
+                3
+              ],
+              "reserved_lanes": [],
+              "note": ""
+            },
+            {
+              "from": "17:00",
+              "to": "18:00",
+              "type": "kurzy",
+              "free_lanes": [],
+              "reserved_lanes": [
+                1,
+                2,
+                3
+              ],
+              "note": "Aquaerobik"
+            }
           ]
         }
       }
@@ -2327,224 +2345,6 @@
         "name": "Krytý 25m",
         "total_lanes": 6,
         "schedule": {
-          "pa": [
-            {
-              "from": "06:00",
-              "to": "06:15",
-              "type": "volno",
-              "free_lanes": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6
-              ],
-              "reserved_lanes": [],
-              "note": ""
-            },
-            {
-              "from": "06:15",
-              "to": "07:00",
-              "type": "klub",
-              "free_lanes": [
-                3,
-                4,
-                5,
-                6
-              ],
-              "reserved_lanes": [
-                1,
-                2
-              ],
-              "note": "Pronajato: PLAVCI"
-            },
-            {
-              "from": "07:00",
-              "to": "07:30",
-              "type": "klub",
-              "free_lanes": [
-                3
-              ],
-              "reserved_lanes": [
-                1,
-                2,
-                4,
-                5,
-                6
-              ],
-              "note": "Pronajato: PLAVCI, PŠB"
-            },
-            {
-              "from": "07:30",
-              "to": "08:00",
-              "type": "klub",
-              "free_lanes": [
-                1,
-                2,
-                3
-              ],
-              "reserved_lanes": [
-                4,
-                5,
-                6
-              ],
-              "note": "Pronajato: PŠB"
-            },
-            {
-              "from": "08:00",
-              "to": "09:00",
-              "type": "klub",
-              "free_lanes": [
-                1,
-                2,
-                3,
-                4
-              ],
-              "reserved_lanes": [
-                5,
-                6
-              ],
-              "note": "Pronajato: PŠB"
-            },
-            {
-              "from": "09:00",
-              "to": "12:00",
-              "type": "klub",
-              "free_lanes": [],
-              "reserved_lanes": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6
-              ],
-              "note": "Pronajato: PŠB"
-            },
-            {
-              "from": "12:00",
-              "to": "14:00",
-              "type": "klub",
-              "free_lanes": [
-                1,
-                2,
-                3
-              ],
-              "reserved_lanes": [
-                4,
-                5,
-                6
-              ],
-              "note": "Pronajato: MČ SENIOŘI"
-            },
-            {
-              "from": "14:00",
-              "to": "15:00",
-              "type": "klub",
-              "free_lanes": [
-                5
-              ],
-              "reserved_lanes": [
-                1,
-                2,
-                3,
-                4,
-                6
-              ],
-              "note": "Pronajato: JUNÁK, PLAVCI"
-            },
-            {
-              "from": "15:00",
-              "to": "16:00",
-              "type": "klub",
-              "free_lanes": [],
-              "reserved_lanes": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6
-              ],
-              "note": "Pronajato: PLAVCI, PŠB"
-            },
-            {
-              "from": "16:00",
-              "to": "17:00",
-              "type": "klub",
-              "free_lanes": [],
-              "reserved_lanes": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6
-              ],
-              "note": "Pronajato: BOHEMKA, PLAVCI"
-            },
-            {
-              "from": "17:00",
-              "to": "18:00",
-              "type": "klub",
-              "free_lanes": [],
-              "reserved_lanes": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6
-              ],
-              "note": "Pronajato: SKOKY, Vodní pólo"
-            },
-            {
-              "from": "18:00",
-              "to": "20:00",
-              "type": "volno",
-              "free_lanes": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6
-              ],
-              "reserved_lanes": [],
-              "note": ""
-            },
-            {
-              "from": "20:00",
-              "to": "21:00",
-              "type": "klub",
-              "free_lanes": [],
-              "reserved_lanes": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6
-              ],
-              "note": "Pronajato: Vodní pólo"
-            },
-            {
-              "from": "21:00",
-              "to": "22:00",
-              "type": "volno",
-              "free_lanes": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6
-              ],
-              "reserved_lanes": [],
-              "note": ""
-            }
-          ],
           "so": [
             {
               "from": "06:00",
@@ -3617,6 +3417,177 @@
               "reserved_lanes": [],
               "note": ""
             }
+          ],
+          "pa": [
+            {
+              "from": "06:00",
+              "to": "06:15",
+              "type": "volno",
+              "free_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "reserved_lanes": [],
+              "note": ""
+            },
+            {
+              "from": "06:15",
+              "to": "07:30",
+              "type": "klub",
+              "free_lanes": [
+                3,
+                4,
+                5,
+                6
+              ],
+              "reserved_lanes": [
+                1,
+                2
+              ],
+              "note": "Pronajato: PLAVCI"
+            },
+            {
+              "from": "07:30",
+              "to": "12:00",
+              "type": "volno",
+              "free_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "reserved_lanes": [],
+              "note": ""
+            },
+            {
+              "from": "12:00",
+              "to": "14:00",
+              "type": "klub",
+              "free_lanes": [
+                1,
+                2,
+                3
+              ],
+              "reserved_lanes": [
+                4,
+                5,
+                6
+              ],
+              "note": "Pronajato: MČ SENIOŘI"
+            },
+            {
+              "from": "14:00",
+              "to": "15:00",
+              "type": "klub",
+              "free_lanes": [
+                5
+              ],
+              "reserved_lanes": [
+                1,
+                2,
+                3,
+                4,
+                6
+              ],
+              "note": "Pronajato: JUNÁK, PLAVCI"
+            },
+            {
+              "from": "15:00",
+              "to": "16:00",
+              "type": "klub",
+              "free_lanes": [
+                4,
+                5,
+                6
+              ],
+              "reserved_lanes": [
+                1,
+                2,
+                3
+              ],
+              "note": "Pronajato: PLAVCI"
+            },
+            {
+              "from": "16:00",
+              "to": "17:00",
+              "type": "klub",
+              "free_lanes": [],
+              "reserved_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "note": "Pronajato: BOHEMKA, PLAVCI"
+            },
+            {
+              "from": "17:00",
+              "to": "18:00",
+              "type": "klub",
+              "free_lanes": [],
+              "reserved_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "note": "Pronajato: SKOKY, Vodní pólo"
+            },
+            {
+              "from": "18:00",
+              "to": "20:00",
+              "type": "volno",
+              "free_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "reserved_lanes": [],
+              "note": ""
+            },
+            {
+              "from": "20:00",
+              "to": "21:00",
+              "type": "klub",
+              "free_lanes": [],
+              "reserved_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "note": "Pronajato: Vodní pólo"
+            },
+            {
+              "from": "21:00",
+              "to": "22:00",
+              "type": "volno",
+              "free_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "reserved_lanes": [],
+              "note": ""
+            }
           ]
         }
       }
@@ -3626,125 +3597,6 @@
         "name": "25m bazén",
         "total_lanes": 5,
         "schedule": {
-          "pa": [
-            {
-              "from": "06:30",
-              "to": "07:00",
-              "type": "klub",
-              "free_lanes": [
-                3,
-                4,
-                5
-              ],
-              "reserved_lanes": [
-                1,
-                2
-              ],
-              "note": "Plavecký oddíl"
-            },
-            {
-              "from": "07:00",
-              "to": "08:00",
-              "type": "kurzy",
-              "free_lanes": [
-                2,
-                3,
-                4,
-                5
-              ],
-              "reserved_lanes": [
-                1
-              ],
-              "note": "Kurzy plavání"
-            },
-            {
-              "from": "08:00",
-              "to": "11:25",
-              "type": "kurzy",
-              "free_lanes": [],
-              "reserved_lanes": [
-                1,
-                2,
-                3,
-                4,
-                5
-              ],
-              "note": "Plavání ZŠ – pro veřejnost zavřeno"
-            },
-            {
-              "from": "11:25",
-              "to": "14:30",
-              "type": "volno",
-              "free_lanes": [
-                1,
-                2,
-                3,
-                4,
-                5
-              ],
-              "reserved_lanes": [],
-              "note": ""
-            },
-            {
-              "from": "14:30",
-              "to": "16:45",
-              "type": "kurzy",
-              "free_lanes": [
-                4,
-                5
-              ],
-              "reserved_lanes": [
-                1,
-                2,
-                3
-              ],
-              "note": "Kurzy plavání"
-            },
-            {
-              "from": "16:45",
-              "to": "17:30",
-              "type": "klub",
-              "free_lanes": [
-                5
-              ],
-              "reserved_lanes": [
-                1,
-                2,
-                3,
-                4
-              ],
-              "note": "Plavecký oddíl, Kurzy plavání"
-            },
-            {
-              "from": "17:30",
-              "to": "20:00",
-              "type": "klub",
-              "free_lanes": [
-                3,
-                4,
-                5
-              ],
-              "reserved_lanes": [
-                1,
-                2
-              ],
-              "note": "Plavecký oddíl"
-            },
-            {
-              "from": "20:00",
-              "to": "21:00",
-              "type": "volno",
-              "free_lanes": [
-                1,
-                2,
-                3,
-                4,
-                5
-              ],
-              "reserved_lanes": [],
-              "note": ""
-            }
-          ],
           "so": [
             {
               "from": "06:30",
@@ -4310,243 +4162,110 @@
               "reserved_lanes": [],
               "note": ""
             }
-          ]
-        }
-      }
-    },
-    "strahov": {
-      "25m": {
-        "name": "Krytý 25m",
-        "total_lanes": 6,
-        "schedule": {
+          ],
           "pa": [
             {
-              "from": "06:00",
+              "from": "06:30",
               "to": "07:00",
               "type": "klub",
               "free_lanes": [
-                1,
-                2,
-                3,
-                4
-              ],
-              "reserved_lanes": [
-                5,
-                6
-              ],
-              "note": "Pronajato: PinkPower, Victoria"
-            },
-            {
-              "from": "07:00",
-              "to": "08:00",
-              "type": "klub",
-              "free_lanes": [],
-              "reserved_lanes": [
-                1,
-                2,
                 3,
                 4,
-                5,
-                6
-              ],
-              "note": "Pronajato: DELFÍN Praha, Para plavání, Victoria"
-            },
-            {
-              "from": "08:00",
-              "to": "09:00",
-              "type": "klub",
-              "free_lanes": [],
-              "reserved_lanes": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6
-              ],
-              "note": "Pronajato: Akron, Strcula, Victoria"
-            },
-            {
-              "from": "09:00",
-              "to": "10:00",
-              "type": "klub",
-              "free_lanes": [],
-              "reserved_lanes": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6
-              ],
-              "note": "Pronajato: Lycée, Prague Sharks"
-            },
-            {
-              "from": "10:00",
-              "to": "11:00",
-              "type": "klub",
-              "free_lanes": [],
-              "reserved_lanes": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6
-              ],
-              "note": "Pronajato: Activity, WSS"
-            },
-            {
-              "from": "11:00",
-              "to": "11:30",
-              "type": "klub",
-              "free_lanes": [],
-              "reserved_lanes": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6
-              ],
-              "note": "Pronajato: Activity, Gymnázium Jana Keplera"
-            },
-            {
-              "from": "11:30",
-              "to": "12:45",
-              "type": "klub",
-              "free_lanes": [],
-              "reserved_lanes": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6
-              ],
-              "note": "Pronajato: Gymnázium Jana Keplera, V Aquatics Swimming Academy"
-            },
-            {
-              "from": "12:45",
-              "to": "14:00",
-              "type": "klub",
-              "free_lanes": [
-                3,
-                4,
-                5,
-                6
+                5
               ],
               "reserved_lanes": [
                 1,
                 2
               ],
-              "note": "Pronajato: V Aquatics Swimming Academy"
+              "note": "Plavecký oddíl"
             },
             {
-              "from": "14:00",
-              "to": "15:00",
-              "type": "klub",
+              "from": "07:00",
+              "to": "08:00",
+              "type": "kurzy",
+              "free_lanes": [
+                2,
+                3,
+                4,
+                5
+              ],
+              "reserved_lanes": [
+                1
+              ],
+              "note": "Kurzy plavání"
+            },
+            {
+              "from": "08:00",
+              "to": "11:25",
+              "type": "kurzy",
               "free_lanes": [],
               "reserved_lanes": [
                 1,
                 2,
                 3,
                 4,
-                5,
-                6
+                5
               ],
-              "note": "Pronajato: Global, Lycée, V Aquatics Swimming Academy"
+              "note": "Plavání ZŠ – pro veřejnost zavřeno"
             },
             {
-              "from": "15:00",
-              "to": "17:00",
-              "type": "klub",
-              "free_lanes": [],
-              "reserved_lanes": [
+              "from": "11:25",
+              "to": "14:30",
+              "type": "volno",
+              "free_lanes": [
                 1,
                 2,
                 3,
                 4,
-                5,
-                6
+                5
               ],
-              "note": "Pronajato: Para plavání, Victoria"
+              "reserved_lanes": [],
+              "note": ""
             },
             {
-              "from": "17:00",
-              "to": "18:00",
-              "type": "klub",
-              "free_lanes": [],
+              "from": "14:30",
+              "to": "16:45",
+              "type": "kurzy",
+              "free_lanes": [
+                4,
+                5
+              ],
               "reserved_lanes": [
                 1,
                 2,
-                3,
-                4,
-                5,
-                6
+                3
               ],
-              "note": "Pronajato: Activity, Para plavání, Sport Acad., V Aquatics Swimming Academy"
+              "note": "Kurzy plavání"
             },
             {
-              "from": "18:00",
-              "to": "18:30",
-              "type": "klub",
-              "free_lanes": [],
-              "reserved_lanes": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6
-              ],
-              "note": "Pronajato: Activity, Neptun Masters, Sport Acad., V Aquatics Swimming Academy"
-            },
-            {
-              "from": "18:30",
-              "to": "19:00",
-              "type": "klub",
-              "free_lanes": [],
-              "reserved_lanes": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6
-              ],
-              "note": "Pronajato: Activity, Neptun Masters, V Aquatics Swimming Academy"
-            },
-            {
-              "from": "19:00",
-              "to": "19:15",
-              "type": "klub",
-              "free_lanes": [],
-              "reserved_lanes": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6
-              ],
-              "note": "Pronajato: Sport Acad., V Aquatics Swimming Academy"
-            },
-            {
-              "from": "19:15",
-              "to": "20:00",
+              "from": "16:45",
+              "to": "17:30",
               "type": "klub",
               "free_lanes": [
+                5
+              ],
+              "reserved_lanes": [
+                1,
                 2,
                 3,
                 4
               ],
+              "note": "Plavecký oddíl, Kurzy plavání"
+            },
+            {
+              "from": "17:30",
+              "to": "20:00",
+              "type": "klub",
+              "free_lanes": [
+                3,
+                4,
+                5
+              ],
               "reserved_lanes": [
                 1,
-                5,
-                6
+                2
               ],
-              "note": "Pronajato: Sport Acad., V Aquatics Swimming Academy"
+              "note": "Plavecký oddíl"
             },
             {
               "from": "20:00",
@@ -4557,13 +4276,20 @@
                 2,
                 3,
                 4,
-                5,
-                6
+                5
               ],
               "reserved_lanes": [],
               "note": ""
             }
-          ],
+          ]
+        }
+      }
+    },
+    "strahov": {
+      "25m": {
+        "name": "Krytý 25m",
+        "total_lanes": 6,
+        "schedule": {
           "so": [
             {
               "from": "08:00",
@@ -5541,23 +5267,254 @@
               "reserved_lanes": [],
               "note": ""
             }
+          ],
+          "pa": [
+            {
+              "from": "06:00",
+              "to": "07:00",
+              "type": "klub",
+              "free_lanes": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "reserved_lanes": [
+                5,
+                6
+              ],
+              "note": "Pronajato: PinkPower, Victoria"
+            },
+            {
+              "from": "07:00",
+              "to": "08:00",
+              "type": "klub",
+              "free_lanes": [],
+              "reserved_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "note": "Pronajato: DELFÍN Praha, Para plavání, Victoria"
+            },
+            {
+              "from": "08:00",
+              "to": "09:00",
+              "type": "klub",
+              "free_lanes": [],
+              "reserved_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "note": "Pronajato: Akron, Strcula, Victoria"
+            },
+            {
+              "from": "09:00",
+              "to": "10:00",
+              "type": "klub",
+              "free_lanes": [],
+              "reserved_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "note": "Pronajato: Lycée, Prague Sharks"
+            },
+            {
+              "from": "10:00",
+              "to": "11:00",
+              "type": "klub",
+              "free_lanes": [],
+              "reserved_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "note": "Pronajato: Activity, WSS"
+            },
+            {
+              "from": "11:00",
+              "to": "11:30",
+              "type": "klub",
+              "free_lanes": [],
+              "reserved_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "note": "Pronajato: Activity, Gymnázium Jana Keplera"
+            },
+            {
+              "from": "11:30",
+              "to": "12:45",
+              "type": "klub",
+              "free_lanes": [],
+              "reserved_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "note": "Pronajato: Gymnázium Jana Keplera, V Aquatics Swimming Academy"
+            },
+            {
+              "from": "12:45",
+              "to": "14:00",
+              "type": "klub",
+              "free_lanes": [
+                3,
+                4,
+                5,
+                6
+              ],
+              "reserved_lanes": [
+                1,
+                2
+              ],
+              "note": "Pronajato: V Aquatics Swimming Academy"
+            },
+            {
+              "from": "14:00",
+              "to": "15:00",
+              "type": "klub",
+              "free_lanes": [],
+              "reserved_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "note": "Pronajato: Global, Lycée, V Aquatics Swimming Academy"
+            },
+            {
+              "from": "15:00",
+              "to": "17:00",
+              "type": "klub",
+              "free_lanes": [],
+              "reserved_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "note": "Pronajato: Para plavání, Victoria"
+            },
+            {
+              "from": "17:00",
+              "to": "18:00",
+              "type": "klub",
+              "free_lanes": [],
+              "reserved_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "note": "Pronajato: Activity, Para plavání, Sport Acad., V Aquatics Swimming Academy"
+            },
+            {
+              "from": "18:00",
+              "to": "18:30",
+              "type": "klub",
+              "free_lanes": [],
+              "reserved_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "note": "Pronajato: Activity, Neptun Masters, Sport Acad., V Aquatics Swimming Academy"
+            },
+            {
+              "from": "18:30",
+              "to": "19:00",
+              "type": "klub",
+              "free_lanes": [],
+              "reserved_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "note": "Pronajato: Activity, Neptun Masters, V Aquatics Swimming Academy"
+            },
+            {
+              "from": "19:00",
+              "to": "19:15",
+              "type": "klub",
+              "free_lanes": [],
+              "reserved_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "note": "Pronajato: Sport Acad., V Aquatics Swimming Academy"
+            },
+            {
+              "from": "19:15",
+              "to": "20:00",
+              "type": "klub",
+              "free_lanes": [
+                2,
+                3,
+                4
+              ],
+              "reserved_lanes": [
+                1,
+                5,
+                6
+              ],
+              "note": "Pronajato: Sport Acad., V Aquatics Swimming Academy"
+            },
+            {
+              "from": "20:00",
+              "to": "21:00",
+              "type": "volno",
+              "free_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "reserved_lanes": [],
+              "note": ""
+            }
           ]
         },
         "public_hours": {
-          "pa": [
-            [
-              "06:00",
-              "07:00"
-            ],
-            [
-              "12:45",
-              "14:00"
-            ],
-            [
-              "19:15",
-              "21:00"
-            ]
-          ],
           "so": [],
           "ne": [],
           "po": [
@@ -5614,6 +5571,20 @@
             [
               "20:00",
               "22:00"
+            ]
+          ],
+          "pa": [
+            [
+              "06:00",
+              "07:00"
+            ],
+            [
+              "12:45",
+              "14:00"
+            ],
+            [
+              "19:15",
+              "21:00"
             ]
           ]
         }
