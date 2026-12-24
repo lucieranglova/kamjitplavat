@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T22:08:04.980553+01:00",
+  "updated_at": "2026-12-24T22:08:08.717409+01:00",
   "pools": {
     "podoli": {
       "indoor_50m": {
@@ -508,25 +508,6 @@
         "name": "50m bazén",
         "total_lanes": 8,
         "schedule": {
-          "st": [
-            {
-              "from": "06:00",
-              "to": "22:00",
-              "type": "volno",
-              "free_lanes": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6,
-                7,
-                8
-              ],
-              "reserved_lanes": [],
-              "note": ""
-            }
-          ],
           "ct": [
             {
               "from": "06:00",
@@ -640,6 +621,25 @@
               "reserved_lanes": [],
               "note": ""
             }
+          ],
+          "st": [
+            {
+              "from": "06:00",
+              "to": "22:00",
+              "type": "volno",
+              "free_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "reserved_lanes": [],
+              "note": ""
+            }
           ]
         }
       }
@@ -649,7 +649,6 @@
         "name": "Podzemní 25m",
         "total_lanes": 3,
         "schedule": {
-          "ct": [],
           "pa": [],
           "so": [],
           "ne": [
@@ -815,6 +814,20 @@
               "reserved_lanes": [],
               "note": ""
             }
+          ],
+          "ct": [
+            {
+              "from": "08:00",
+              "to": "15:45",
+              "type": "volno",
+              "free_lanes": [
+                1,
+                2,
+                3
+              ],
+              "reserved_lanes": [],
+              "note": ""
+            }
           ]
         }
       }
@@ -824,7 +837,6 @@
         "name": "Krytý 25m",
         "total_lanes": 6,
         "schedule": {
-          "ct": [],
           "pa": [],
           "so": [],
           "ne": [
@@ -1416,7 +1428,8 @@
               "reserved_lanes": [],
               "note": ""
             }
-          ]
+          ],
+          "ct": []
         }
       }
     },
@@ -2118,7 +2131,6 @@
         "name": "Krytý 25m",
         "total_lanes": 6,
         "schedule": {
-          "ct": [],
           "pa": [],
           "so": [],
           "ne": [],
@@ -2636,10 +2648,10 @@
               "reserved_lanes": [],
               "note": ""
             }
-          ]
+          ],
+          "ct": []
         },
         "public_hours": {
-          "ct": [],
           "pa": [],
           "so": [],
           "ne": [],
@@ -2688,7 +2700,8 @@
               "17:00",
               "22:00"
             ]
-          ]
+          ],
+          "ct": []
         }
       }
     },
