@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T22:07:37.487966+01:00",
+  "updated_at": "2026-12-27T22:07:35.896324+01:00",
   "pools": {
     "podoli": {
       "indoor_50m": {
@@ -508,10 +508,10 @@
         "name": "50m bazén",
         "total_lanes": 8,
         "schedule": {
-          "so": [
+          "ne": [
             {
               "from": "06:00",
-              "to": "22:00",
+              "to": "16:30",
               "type": "volno",
               "free_lanes": [
                 1,
@@ -525,11 +525,63 @@
               ],
               "reserved_lanes": [],
               "note": ""
-            }
-          ],
-          "ne": [
+            },
             {
-              "from": "06:00",
+              "from": "16:30",
+              "to": "18:30",
+              "type": "klub",
+              "free_lanes": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "reserved_lanes": [
+                1,
+                2
+              ],
+              "note": "Rezervováno klubem"
+            },
+            {
+              "from": "18:30",
+              "to": "19:30",
+              "type": "klub",
+              "free_lanes": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "reserved_lanes": [
+                1
+              ],
+              "note": "Rezervováno klubem"
+            },
+            {
+              "from": "19:30",
+              "to": "20:30",
+              "type": "klub",
+              "free_lanes": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "reserved_lanes": [
+                1,
+                2
+              ],
+              "note": "Rezervováno klubem"
+            },
+            {
+              "from": "20:30",
               "to": "22:00",
               "type": "volno",
               "free_lanes": [
@@ -640,6 +692,25 @@
               "reserved_lanes": [],
               "note": ""
             }
+          ],
+          "so": [
+            {
+              "from": "06:00",
+              "to": "22:00",
+              "type": "volno",
+              "free_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "reserved_lanes": [],
+              "note": ""
+            }
           ]
         }
       }
@@ -649,44 +720,6 @@
         "name": "Podzemní 25m",
         "total_lanes": 3,
         "schedule": {
-          "ne": [
-            {
-              "from": "13:00",
-              "to": "15:00",
-              "type": "volno",
-              "free_lanes": [
-                1,
-                2,
-                3
-              ],
-              "reserved_lanes": [],
-              "note": ""
-            },
-            {
-              "from": "15:00",
-              "to": "16:00",
-              "type": "kurzy",
-              "free_lanes": [],
-              "reserved_lanes": [
-                1,
-                2,
-                3
-              ],
-              "note": "Aquaerobic"
-            },
-            {
-              "from": "16:00",
-              "to": "19:30",
-              "type": "volno",
-              "free_lanes": [
-                1,
-                2,
-                3
-              ],
-              "reserved_lanes": [],
-              "note": ""
-            }
-          ],
           "po": [
             {
               "from": "06:30",
@@ -828,7 +861,82 @@
             }
           ],
           "pa": [],
-          "so": []
+          "so": [],
+          "ne": [
+            {
+              "from": "13:00",
+              "to": "14:30",
+              "type": "volno",
+              "free_lanes": [
+                1,
+                2,
+                3
+              ],
+              "reserved_lanes": [],
+              "note": ""
+            },
+            {
+              "from": "14:30",
+              "to": "15:30",
+              "type": "kurzy",
+              "free_lanes": [],
+              "reserved_lanes": [
+                1,
+                2,
+                3
+              ],
+              "note": "Aquaerobik ?"
+            },
+            {
+              "from": "15:30",
+              "to": "17:00",
+              "type": "volno",
+              "free_lanes": [
+                1,
+                2,
+                3
+              ],
+              "reserved_lanes": [],
+              "note": ""
+            },
+            {
+              "from": "17:00",
+              "to": "18:00",
+              "type": "klub",
+              "free_lanes": [
+                1,
+                2
+              ],
+              "reserved_lanes": [
+                3
+              ],
+              "note": "Část drah rezervována"
+            },
+            {
+              "from": "18:00",
+              "to": "18:30",
+              "type": "volno",
+              "free_lanes": [
+                1,
+                2,
+                3
+              ],
+              "reserved_lanes": [],
+              "note": ""
+            },
+            {
+              "from": "18:30",
+              "to": "19:30",
+              "type": "kurzy",
+              "free_lanes": [],
+              "reserved_lanes": [
+                1,
+                2,
+                3
+              ],
+              "note": "Floatfit"
+            }
+          ]
         }
       }
     },
@@ -837,53 +945,6 @@
         "name": "Krytý 25m",
         "total_lanes": 6,
         "schedule": {
-          "ne": [
-            {
-              "from": "06:00",
-              "to": "18:00",
-              "type": "volno",
-              "free_lanes": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6
-              ],
-              "reserved_lanes": [],
-              "note": ""
-            },
-            {
-              "from": "18:00",
-              "to": "20:00",
-              "type": "klub",
-              "free_lanes": [],
-              "reserved_lanes": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6
-              ],
-              "note": "Pronajato: Vodní pólo"
-            },
-            {
-              "from": "20:00",
-              "to": "22:00",
-              "type": "volno",
-              "free_lanes": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6
-              ],
-              "reserved_lanes": [],
-              "note": ""
-            }
-          ],
           "po": [
             {
               "from": "06:00",
@@ -1694,6 +1755,84 @@
               "reserved_lanes": [],
               "note": ""
             }
+          ],
+          "ne": [
+            {
+              "from": "06:00",
+              "to": "12:00",
+              "type": "volno",
+              "free_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "reserved_lanes": [],
+              "note": ""
+            },
+            {
+              "from": "12:00",
+              "to": "14:00",
+              "type": "klub",
+              "free_lanes": [
+                1,
+                2,
+                3
+              ],
+              "reserved_lanes": [
+                4,
+                5,
+                6
+              ],
+              "note": "Pronajato: MČ SENIOŘI"
+            },
+            {
+              "from": "14:00",
+              "to": "18:00",
+              "type": "volno",
+              "free_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "reserved_lanes": [],
+              "note": ""
+            },
+            {
+              "from": "18:00",
+              "to": "20:00",
+              "type": "klub",
+              "free_lanes": [],
+              "reserved_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "note": "Pronajato: Vodní pólo"
+            },
+            {
+              "from": "20:00",
+              "to": "22:00",
+              "type": "volno",
+              "free_lanes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "reserved_lanes": [],
+              "note": ""
+            }
           ]
         }
       }
@@ -2396,7 +2535,6 @@
         "name": "Krytý 25m",
         "total_lanes": 6,
         "schedule": {
-          "ne": [],
           "po": [
             {
               "from": "06:00",
@@ -2914,10 +3052,10 @@
           ],
           "ct": [],
           "pa": [],
-          "so": []
+          "so": [],
+          "ne": []
         },
         "public_hours": {
-          "ne": [],
           "po": [
             [
               "06:00",
@@ -2966,7 +3104,8 @@
           ],
           "ct": [],
           "pa": [],
-          "so": []
+          "so": [],
+          "ne": []
         }
       }
     },
