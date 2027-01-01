@@ -1,9 +1,7 @@
 {
-  "water_temp": 10,
-  "air_temp": 5,
-  "visitors": 0,
-  "visitors_max": 1300,
+  "water_temp": 11,
+  "air_temp": 6,
   "parking_free": 67,
-  "updated_at": "2027-01-01T18:11:26Z",
+  "updated_at": "2027-01-01T21:06:58Z",
   "open": true
 }
